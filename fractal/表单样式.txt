@@ -1,0 +1,67 @@
+/* ==========================================================================
+   4. Form Inputs (表单输入框 - Fractal 定制)
+   适配 DEMO 极简工业风：透明背景 + 底部白线
+   ========================================================================== */
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+input[type="datetime-local"],
+textarea {
+	/* 移除默认样式 */
+	border: none;
+	background-color: transparent;
+	
+	/* 核心设计：底部 2px 实线 */
+	border-bottom: 2px solid currentColor; 
+	
+	/* 排版继承 */
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.5;
+	color: inherit;
+	
+	/* 间距 */
+	padding: 1rem 0; 
+	margin-bottom: 1.5rem;
+	
+	/* 强制直角 */
+	border-radius: 0; 
+	box-shadow: none;
+	width: 100%;
+}
+
+/* 聚焦状态 */
+input:focus,
+textarea:focus {
+	outline: none;
+	opacity: 0.7; /* 聚焦时轻微变淡，提供视觉反馈 */
+	border-bottom-color: var(--wp--preset--color--accent);
+}
+
+/* 占位符文字 (Placeholder) */
+::placeholder {
+	opacity: 0.5;
+	color: inherit;
+	text-transform: uppercase;
+	font-size: 0.875rem;
+	letter-spacing: 0.05em;
+}
+
+/* 标签 (Label) */
+label {
+	font-size: 0.875rem;
+	font-weight: var(--wp--custom--font-weight--semibold);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	margin-bottom: 0.75rem;
+	display: block;
+}

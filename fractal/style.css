@@ -1,0 +1,153 @@
+/*
+Theme Name: Fractal
+Theme URI: https://roambiz.com
+Author: Singa
+Author URI: https://roambiz.com
+Description: A highly extensible WordPress Block Theme (FSE) skeleton based on theme.json V3 standards. Infinite possibilities from basic shapes.
+Version: 1.0.0
+Requires at least: 6.7
+Tested up to: 6.9
+Requires PHP: 7.2
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fractal
+Tags: full-site-editing, block-theme, minimalist, one-column, custom-colors, custom-menu, editor-style, featured-images, full-width-template, wide-blocks
+*/
+
+/*
+ * IMPORTANT: This file is only served on the frontend when `SCRIPT_DEBUG` is enabled;
+ * in most instances, the `style.min.css` file will be served. It is not recommended that you
+ * use the Theme File Editor to modify this stylesheet. Instead, add the necessary style
+ * overrides via "Additional CSS" in the Site Editor.
+ */
+
+/* ==========================================================================
+   1. Global Behavior & Typography (全局行为与排版)
+   ========================================================================== */
+
+/* 启用平滑滚动，提升锚点跳转体验 */
+html {
+	scroll-behavior: smooth;
+}
+
+/* * 渐进式增强：防止标题和长段落出现“孤字” (Widows/Orphans)
+ * 借鉴自 TT5
+ */
+h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
+	text-wrap: pretty;
+}
+
+/* * 优化链接下划线，使其更精致，不与文字笔画粘连
+ * 借鉴自 TT5
+ */
+a {
+	text-decoration-thickness: 1px !important;
+	text-underline-offset: 0.15em;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+/* ==========================================================================
+   2. Interactive Elements (交互元素)
+   ========================================================================== */
+
+/* 统一交互元素的过渡效果，消除生硬感 */
+button,
+.wp-block-button__link,
+.wp-block-search__button,
+input[type="submit"],
+input[type="text"], 
+textarea {
+	/* 开启 GPU 硬件加速，防止动画抖动 */
+	transform: translate3d(0, 0, 0);
+	will-change: transform, background-color;
+	
+	/* 使用 M3 标准曲线实现平滑过渡 */
+	transition: background-color 0.2s cubic-bezier(0.2, 0, 0, 1),
+				color 0.2s cubic-bezier(0.2, 0, 0, 1),
+				border-color 0.2s cubic-bezier(0.2, 0, 0, 1),
+				opacity 0.2s ease,
+				transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 悬停状态 (Hover) - 上浮效果 */
+button:hover,
+.wp-block-button__link:hover,
+.wp-block-search__button:hover,
+input[type="submit"]:hover {
+	/* 向上轻微浮动，营造轻盈感 */
+	transform: translateY(-3px);
+}
+
+/* 点击状态 (Active) - 物理按压反馈 */
+button:active,
+.wp-block-button__link:active,
+.wp-block-search__button:active,
+input[type="submit"]:active {
+	/* 点击时下沉 */
+	transform: translateY(1px);
+}
+
+/* * 无障碍焦点样式 (Accessibility Focus)
+ * 借鉴自 TT5，统一全站焦点框风格
+ * 必须保留：确保键盘导航时的可见性
+ */
+:where(.wp-site-blocks *:focus-visible) {
+	outline-width: 2px;
+	outline-style: solid;
+	outline-offset: 2px;
+	outline-color: var(--wp--preset--color--primary);
+}
+
+/* ==========================================================================
+   3. Navigation Fixes (导航栏特定修复 - 借鉴自 TT5)
+   ========================================================================== */
+
+/* 增加子菜单底部间距，防止焦点框重叠 */
+.wp-block-navigation .wp-block-navigation-submenu .wp-block-navigation-item:not(:last-child) {
+	margin-bottom: 3px;
+}
+
+/* 调整父级菜单项的焦点框偏移，防止遮挡文字 */
+.wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content {
+	outline-offset: 4px;
+}
+
+/* 移除子菜单内的偏移，防止焦点框溢出容器 */
+.wp-block-navigation .wp-block-navigation-item ul.wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	outline-offset: 0;
+}
+
+/* ==========================================================================
+   4. Block Specific Fixes (特定区块修复)
+   ========================================================================== */
+
+/* * 防止长代码块撑破布局
+ * 借鉴自 TT5
+ */
+:where(pre) {
+	overflow-x: auto;
+}
+
+/* * 修复 Read More 链接的显示模式
+ * 借鉴自 TT5
+ */
+.more-link {
+	display: block;
+}
+
+/* * 辅助工具类：屏幕阅读器专用文本
+ * 必需保留：用于无障碍访问标准
+ */
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	-webkit-clip-path: inset(50%);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}

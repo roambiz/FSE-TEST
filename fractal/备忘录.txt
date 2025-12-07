@@ -1,0 +1,29 @@
+请保存这份清单，用于下一步的 PHP 开发：
+
+1. 组区块 (Group Block) 需要注册的样式：
+inverse (建议标签: Dark Section / Black BG)
+
+tertiary (建议标签: Gray Section / Tertiary BG)
+
+shadow-card (建议标签: Card Container)
+
+shadow-panel (建议标签: Panel Container)
+
+shadow-label (建议标签: Label Container)
+
+shadow-floating (建议标签: Floating Effect)
+
+article-item (建议标签: Article Item / News Row)
+
+2. 按钮区块 (Button Block) 需要注册的样式：
+contrast (建议标签: Contrast / White Button)
+
+3. 额外补充动作：
+表单样式：由于 theme.json 无法定义 <input> 标签样式，您需要在 style.css 中手动添加 Demo 中那种“透明背景+底部白线”的 CSS 代码。
+
+主题信息：记得在 style.css 头部添加标准的主题注释（Theme Name: Fractal Framework 等），这是 WordPress 识别主题的唯一凭证。
+
+结论：Theme.json 文件已达标 (Gold Master)，无需再改动。请放心进入 PHP 和 HTML 文件创建阶段！
+
+
+修改theme文件的 联系 部分 改名为 表单
